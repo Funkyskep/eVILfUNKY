@@ -6,15 +6,35 @@
 
 
 
-//monster objects and random generator
+//PLAYER
+let player= {health: 100, attack: 10, weapon: 'stick'};
 
+//WEAPONS
+let weapons= {
+    stick: {name: 'stick', attack: 5,},
+    sword: {name: 'sword', attack: 10,},
+    axe: {name: 'axe', attack: 20,},
+};
+
+//BOSS
+const Boss = {type: karskep, health: 200, attack: 20, img: 'images/karskep.png', alt: 'The one and only.'};
+
+//MONSTERS
 const Skeps = [
     {type: burntskep, health: 10, attack: 5, img: 'images/burnt_karskep.png', alt: 'A burning Karskep'},
     {type: censorskep, health: 20, attack: 10, img: 'images/censor_karskep.png', alt: 'A censored Karskep'},
     {type: crispskep, health: 30, attack: 8, img: 'images/crisp_karskep.png', alt: 'A crispy Karskep'},
     {type: corruptedskep, health: 50, attack: 12, img: 'images/corrupted_karskep.png', alt: 'A corrupted Karskep'},
-    // {type: karskep, health: 100, attack: 15, img: 'images/karskep.png', alt: 'The one and only.'},
 ];
+
+
+
+
+//lets the current skep be global
+let currentSkep = null;
+
+
+/*FIGHT ACTION*/
 
 //function to generate a random skep
 function genSkep(){
@@ -29,19 +49,41 @@ function genSkep(){
 
 //event listener for fight button
 document.getElementById("butt1").addEventListener("click", () => {
-    //gener
-    currentSkep = genSkep();
+    //generate a random skep
 
-    //changes text to show a skep has appeared
-    document.getElementById("text").innerText = `A wild ${currentSkep.type} has appeared!`;
+    if(!currentSkep){
+        currentSkep = genSkep();
+        document.getElementById("monsterimg").style.display = "block";
+        document.getElementById("text").innerText = `A wild ${currentSkep.type} has appeared!`;
+        document.getElementById("monsterimg").src = currentSkep.img;
+        document.getElementById("monsterstats").textContent = currentSkep.health;
+        document.getElementById("monsterimg").alt = currentSkep.alt;
 
-    //updates skep stats
-    document.getElementById("monsterstats").textContent = currentSkep.health;
+    }
+    //fight logic will go here
+    if(currentSkep){
+        currentSkep.health -= player.attack + weapons[player.weapon].attack;
+        document.getElementById("text").innerText = `You attacked the ${currentSkep.type} for ${player.attack + weapons[player.weapon].attack} damage!`;
+        document.getElementById("monsterstats").textContent = currentSkep.health;
+        if(currentSkep.health <= 0){
+            document.getElementById("text").innerText = `You defeated the ${currentSkep.type}!`;
+            currentSkep = null;
+            document.getElementById("monsterimg").style.display = "none";
+            document.getElementById("monsterstats").textContent = '';
+            return
+        }  
+        //skep attacks back
+        player.health -= currentSkep.attack;
+        document.getElementById("text").innerText += ` The ${currentSkep.type} attacked you back for ${currentSkep.attack} damage!`;
+        document.getElementById("playerstats").textContent = player.health;
 
-    //show skep image
-    const monsterImg = document.getElementById("monsterimg");
-    monsterImg.src = currentSkep.img;
-    monsterImg.alt = currentSkep.alt;
-    monsterImg.style.display = "block";
+        if(player.health <= 0){
+            document.getElementById("text").innerText = `You have been defeated by the ${currentSkep.type}... I win!!!`;
+        alert("Game Over! Refresh to play again.");
+        }
+    }
+
 
 });
+
+
