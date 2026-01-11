@@ -17,14 +17,14 @@ let weapons= {
 };
 
 //BOSS
-const Boss = {type: karskep, health: 200, attack: 20, img: 'images/karskep.png', alt: 'The one and only.'};
+// const Boss = {type: karskep, health: 200, attack: 20, img: 'images/karskep.png', alt: 'The one and only.'};
 
 //MONSTERS
 const Skeps = [
-    {type: burntskep, health: 10, attack: 5, img: 'images/burnt_karskep.png', alt: 'A burning Karskep'},
-    {type: censorskep, health: 20, attack: 10, img: 'images/censor_karskep.png', alt: 'A censored Karskep'},
-    {type: crispskep, health: 30, attack: 8, img: 'images/crisp_karskep.png', alt: 'A crispy Karskep'},
-    {type: corruptedskep, health: 50, attack: 12, img: 'images/corrupted_karskep.png', alt: 'A corrupted Karskep'},
+    {type: 'burntskep', health: 10, attack: 5, img: 'images/burnt_karskep.png', alt: 'A burning Karskep'},
+    {type: 'censorskep', health: 20, attack: 10, img: 'images/censor_karskep.png', alt: 'A censored Karskep'},
+    {type: 'crispskep', health: 30, attack: 8, img: 'images/crisp_karskep.png', alt: 'A crispy Karskep'},
+    {type: 'corruptedskep', health: 50, attack: 12, img: 'images/corrupted_karskep.png', alt: 'A corrupted Karskep'},
 ];
 
 
