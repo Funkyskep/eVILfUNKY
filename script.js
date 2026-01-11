@@ -7,7 +7,7 @@
 
 
 //PLAYER
-let player= {health: 100, attack: 10, weapon: 'stick'};
+let player= {health: 100, weapon: 'stick'};
 
 //WEAPONS
 let weapons= {
@@ -17,17 +17,15 @@ let weapons= {
 };
 
 //BOSS
-// const Boss = {type: karskep, health: 200, attack: 20, img: 'images/karskep.png', alt: 'The one and only.'};
+const Boss = {type: 'karskep', health: 200, attack: 20, img: 'img/karskep.png', alt: 'The one and only.'};
 
 //MONSTERS
 const Skeps = [
-    {type: 'burntskep', health: 10, attack: 5, img: 'images/burnt_karskep.png', alt: 'A burning Karskep'},
-    {type: 'censorskep', health: 20, attack: 10, img: 'images/censor_karskep.png', alt: 'A censored Karskep'},
-    {type: 'crispskep', health: 30, attack: 8, img: 'images/crisp_karskep.png', alt: 'A crispy Karskep'},
-    {type: 'corruptedskep', health: 50, attack: 12, img: 'images/corrupted_karskep.png', alt: 'A corrupted Karskep'},
+    {type: 'burntskep', health: 10, attack: 5, img: 'img/burnt_karskep.png', alt: 'A burning Karskep'},
+    {type: 'censorskep', health: 20, attack: 10, img: 'img/censor_karskep.png', alt: 'A censored Karskep'},
+    {type: 'crispskep', health: 30, attack: 8, img: 'img/crisp_karskep.png', alt: 'A crispy Karskep'},
+    {type: 'corruptedskep', health: 50, attack: 12, img: 'img/corrupted_karskep.png', alt: 'A corrupted Karskep'},
 ];
-
-
 
 
 //lets the current skep be global
@@ -56,27 +54,28 @@ document.getElementById("butt1").addEventListener("click", () => {
         document.getElementById("monsterimg").style.display = "block";
         document.getElementById("text").innerText = `A wild ${currentSkep.type} has appeared!`;
         document.getElementById("monsterimg").src = currentSkep.img;
-        document.getElementById("monsterstats").textContent = currentSkep.health;
+        document.getElementById("monsterHealth").textContent = currentSkep.health;
         document.getElementById("monsterimg").alt = currentSkep.alt;
 
     }
     //fight logic will go here
     if(currentSkep){
-        currentSkep.health -= player.attack + weapons[player.weapon].attack;
-        document.getElementById("text").innerText = `You attacked the ${currentSkep.type} for ${player.attack + weapons[player.weapon].attack} damage!`;
-        document.getElementById("monsterstats").textContent = currentSkep.health;
+        currentSkep.health -= weapons[player.weapon].attack;
+        document.getElementById("text").innerText = `You attacked the ${currentSkep.type} for ${weapons[player.weapon].attack} damage!`;
+        document.getElementById("monsterHealth").textContent = currentSkep.health;
         if(currentSkep.health <= 0){
             document.getElementById("text").innerText = `You defeated the ${currentSkep.type}!`;
             currentSkep = null;
             document.getElementById("monsterimg").style.display = "none";
-            document.getElementById("monsterstats").textContent = '';
+            document.getElementById("monsterHealth").textContent = '';
             return
         }  
+
+        
         //skep attacks back
         player.health -= currentSkep.attack;
         document.getElementById("text").innerText += ` The ${currentSkep.type} attacked you back for ${currentSkep.attack} damage!`;
-        document.getElementById("playerstats").textContent = player.health;
-
+        document.getElementById("healthtext").textContent = player.health;
         if(player.health <= 0){
             document.getElementById("text").innerText = `You have been defeated by the ${currentSkep.type}... I win!!!`;
         alert("Game Over! Refresh to play again.");

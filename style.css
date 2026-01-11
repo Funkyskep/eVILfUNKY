@@ -5,8 +5,15 @@ h1{
     color:white;
 }
 
+#skeppicbox{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}   
+
 #monsterpic{
-    margin-top: 20px;
+    margin: 20px;
+
 }
 
 #monsterimg{
