@@ -11,12 +11,12 @@ h1{
     align-items: center;
 }   
 
-#monsterpic{
+#skeppic{
     margin: 20px;
 
 }
 
-#monsterimg{
+#skepimg{
     max-width: 100%;
     height: auto;
     border: 2px solid white;
@@ -50,7 +50,7 @@ body{
     color: black;
 }
 
-#monsterstats{
+#skepstats{
     display: none;
     border: 1px solid black;
     padding: 5px;

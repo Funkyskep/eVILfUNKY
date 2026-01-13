@@ -5,12 +5,18 @@
 //and then the boss battle
 
 
+//GLOBAL
+//lets the current skep be global
+let currentSkep = null;
+let playerTurn = true;
+let gameOver = false;
+
 
 //PLAYER
-let player= {health: 100, weapon: 'stick'};
+let player = {health: 100, weapon: 'stick'};
 
 //WEAPONS
-let weapons= {
+let weapons = {
     stick: {name: 'stick', attack: 5,},
     sword: {name: 'sword', attack: 10,},
     axe: {name: 'axe', attack: 20,},
@@ -28,28 +34,21 @@ const Skeps = [
 ];
 
 
-//STATES
-//lets the current skep be global
-let currentSkep = null;
-let playerTurn = true;
-let gameOver = false;
-
-
 
 /*FIGHT ACTION*/
 
-//function to generate a random skep
+//Generate random skep
 function genSkep(){
     const randomSkep= Skeps[Math.floor(Math.random() * Skeps.length)];
     return randomSkep;
 }
 
-//need to make it so that karskep is only for a boss battle later on
-//make it so that you can also run from fights
+// //shows updated stats
+// function updateStats(){
 
+// }
 
-
-//event listener for fight button
+//Fight button is clicked
 document.getElementById("butt1").addEventListener("click", () => {
 
     //checking if game is over
@@ -58,7 +57,7 @@ document.getElementById("butt1").addEventListener("click", () => {
         return;
     }
 
-    //generate a random skep
+    //generate a random skep for battle
     if(!currentSkep){
         currentSkep = genSkep();
         document.getElementById("monsterimg").style.display = "block";
@@ -66,11 +65,10 @@ document.getElementById("butt1").addEventListener("click", () => {
         document.getElementById("monsterimg").src = currentSkep.img;
         document.getElementById("monsterHealth").textContent = currentSkep.health;
         document.getElementById("monsterimg").alt = currentSkep.alt;
-
     }
 
 
-    //fight logic will go here
+    //if there is a skep, attack it
     if(currentSkep){
         currentSkep.health -= weapons[player.weapon].attack;
         document.getElementById("text").innerText = `You attacked the ${currentSkep.type} for ${weapons[player.weapon].attack} damage!`;
