@@ -17,7 +17,7 @@ let weapons= {
 };
 
 //BOSS
-const Boss = {type: 'karskep', health: 200, attack: 20, img: 'img/karskep.png', alt: 'The one and only.'};
+const Boss = {type: 'karskep', health: 200, attack: 20, img: 'img/eVIL_kARSKEP.png', alt: 'The one and only.'};
 
 //MONSTERS
 const Skeps = [
@@ -28,8 +28,12 @@ const Skeps = [
 ];
 
 
+//STATES
 //lets the current skep be global
 let currentSkep = null;
+let playerTurn = true;
+let gameOver = false;
+
 
 
 /*FIGHT ACTION*/
@@ -47,8 +51,14 @@ function genSkep(){
 
 //event listener for fight button
 document.getElementById("butt1").addEventListener("click", () => {
-    //generate a random skep
 
+    //checking if game is over
+    if(gameOver){
+        alert("Game Over! Refresh to play again.");
+        return;
+    }
+
+    //generate a random skep
     if(!currentSkep){
         currentSkep = genSkep();
         document.getElementById("monsterimg").style.display = "block";
@@ -58,6 +68,8 @@ document.getElementById("butt1").addEventListener("click", () => {
         document.getElementById("monsterimg").alt = currentSkep.alt;
 
     }
+
+
     //fight logic will go here
     if(currentSkep){
         currentSkep.health -= weapons[player.weapon].attack;
@@ -76,9 +88,11 @@ document.getElementById("butt1").addEventListener("click", () => {
         player.health -= currentSkep.attack;
         document.getElementById("text").innerText += ` The ${currentSkep.type} attacked you back for ${currentSkep.attack} damage!`;
         document.getElementById("healthtext").textContent = player.health;
+
         if(player.health <= 0){
             document.getElementById("text").innerText = `You have been defeated by the ${currentSkep.type}... I win!!!`;
         alert("Game Over! Refresh to play again.");
+        gameOver = true;
         }
     }
 
