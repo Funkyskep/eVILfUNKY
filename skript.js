@@ -2,11 +2,11 @@
 let xp = 0;
 let health = 100;
 let gold = 50;
-let currentWeapon = 0
+let currentWeapon = 0;
 let fighting;
 let skepHealth;
-let weapon = ['stick'];
-// let currentSkep;
+let inventory = ['stick'];
+let currentSkep;
 
 //QUERIES
 const butt1 = document.querySelector("#butt1");
@@ -27,22 +27,23 @@ const weapons = [
     {name: 'axe', attack: 20},
 ];
 
-//BOSS
-const boss = {type: 'karskep', health: 200, attack: 20, img: 'img/eVIL_kARSKEP.png', alt: 'The one and only.'};
+//MISC SKEPS
+const boss = {type: 'karskep', health: 300, attack: 20,level: 20, img: 'img/eVIL_kARSKEP.png', alt: 'The one and only.'};
+const princess = {type: 'princess', img: 'img/princess_karskep.png', alt: 'The lovely princess.'};
 
 //MONSTERS
 const skeps = [
-    {type: 'burntskep', health: 10, attack: 5, img: 'img/burnt_karskep.png', alt: 'A burning Karskep'},
-    {type: 'censorskep', health: 20, attack: 10, img: 'img/censor_karskep.png', alt: 'A censored Karskep'},
-    {type: 'crispskep', health: 30, attack: 8, img: 'img/crisp_karskep.png', alt: 'A crispy Karskep'},
-    {type: 'corruptedskep', health: 50, attack: 12, img: 'img/corrupted_karskep.png', alt: 'A corrupted Karskep'},
+    {type: 'burntskep', health: 10, attack: 5, level: 1, img: 'img/burnt_karskep.png', alt: 'A burning Karskep'},
+    {type: 'censorskep', health: 20, attack: 10, level: 3, img: 'img/censor_karskep.png', alt: 'A censored Karskep'},
+    {type: 'crispskep', health: 30, attack: 8, level: 5, img: 'img/crisp_karskep.png', alt: 'A crispy Karskep'},
+    {type: 'corruptedskep', health: 50, attack: 12, level: 8, img: 'img/corrupted_karskep.png', alt: 'A corrupted Karskep'},
 ];
 
 //LOCATIONS
 const locations = [
     {
         name: 'town', 
-        "button text": ['Fight', 'Go to store','Fight the Karskep'], 
+        "button text": ['Fight', 'Shop','Fight ME'], 
         "button function": [goFight, goStore, goBoss],
         text: 'You are in Funkytown. You see a store and a scary Karskep looming in the distance.'
     },
@@ -55,14 +56,20 @@ const locations = [
     {
         name: 'fight',
         "button text": ['Attack', 'Dodge', 'Run away'],
-        "button function": [attack, dodge, run],
-        text: `You are fighting a ${}.`
+        "button function": [attack, dodge, goTown],
+        text: `You are fighting a ${currentSkep}.`
     },
     {
         name: 'kill skep',
         "button text": ['Go to town', 'Go to town', 'Go to town'],
         "button function": [goTown, goTown, goTown],
-        text: `You have defeated the ${currentSkep}! You gain NUM gold and ${} XP.`
+        text: `You have defeated the ${currentSkep}!`
+    },
+    {
+        name: 'go boss',
+        "button text": ['Fight', 'Dodge', 'Go to town'],
+        "button function": [attack, dodge, goTown],
+        text: 'You are fighting the eVIL kARSKEP! The one and only!!!'
     },
     {
         name: 'win',
@@ -105,9 +112,17 @@ function goStore() {
     update(locations[1]);
 }
 
+function goBoss() {
+    fighting = boss;
+    skepHealth = boss.health;
+    skepImg.src = boss.img;
+    skepImg.alt = boss.alt;
+    update(locations[4]);
+}
+
 //STORE FUNCTIONS
 function buyHealth() {
-    if ()gold >= 10) {
+    if (gold >= 10) {
         gold -= 10;
         health += 10;
         goldText.innerText = gold;
@@ -147,10 +162,28 @@ function sellWeapon() {
     }
 }
 
+// //SKEP GENERATOR
+// function genSkep(){
+//     const randomSkep= Skeps[Math.floor(Math.random() * Skeps.length)];
+//     return randomSkep;
+// }
+
+/*I NEED TO INTRODUCE SKEP GENERATOR INTO THE FIGHTING THING, SO MAYBE MAKING A GLOBAL THING SO ITS CHEKING IF THERE IS A CURRENT ONE AND ONCE IT DIES GET RID OF IT.*/
 
 //FIGHTING FUNCTIONS
+
+function showSkep(currentSkep){
+    document.getElementById("skepimg").style.display = "block";
+    document.getElementById("text").innerText = `A wild ${currentSkep} has appeared!`;
+    document.getElementById("skepimg").src = currentSkep.img;
+    document.getElementById("skepHealth").textContent = currentSkep.health;
+    document.getElementById("skepimg").alt = currentSkep.alt;
+}
+
+
 function goFight() {
     fighting = skeps[Math.floor(Math.random() * skeps.length)];
+    showSkep(fighting);
     skepHealth = fighting.health;
     skepImg.src = fighting.img;
     skepImg.alt = fighting.alt;
@@ -160,9 +193,67 @@ function goFight() {
     skepHealthText.innerText = skepHealth;
 }
 
-function attack() {}
+function attack(currentSkep) {
+    Text.innerText += `The ${currentSkep} attacked you for ${getSkepAttackValue(fighting)} damage!`;
+    Text.innerText += `You attack it with your ${weapons[currentWeapon].name} for ${weapons[currentWeapon].attack} damage!`;
+    health -= getSkepAttackValue(currentSkep.level);
+    if(isSkephit()){
+        skepHealth -= weapons[currentWeapon].power + Math.floor(Math.random() * xp) + 1;
+    }else{
+        Text.innerText += `Big Misser!!!`;
+    }
+    healthText.innerText = health;
+    skepHealthText.innerText = skepHealth;
+    if(health <= 0){
+        lose();
+    }else if(skepHealth <= 0){
+        if(fighting === boss){
+            win();
+        } else {
+            defeatSkep();
+        }
+    }
+    if(Math.random()<= .1 && inventory.length !== 1){
+        text.innerText = `Your ${inventory.pop()} snapped in half...`;
+        currentWeapon--;
+    }
+}
 
-function getMonsterAttackValue() {}
+function getSkepAttackValue(currentSkep) {
+    const hit = (currentSkep.level * 5) - (Math.floor(Math.random() * xp));
+    console.log(hit);
+    return hit > 0 ? hit : 0;
+}
 
+function isSkepHit(){
+    return Math.random() > 0.2 || health < 20;
+}
+
+function dodge(){
+    text.innerText = `You dodged the attack from the ${currentSkep[fighting].name}!`;
+}
+function defeatSkep(){
+    gold += Math.floor(currentSkep[fighting].level / 2);
+}
+
+function lose(){
+    update(locations[6]);
+}
+
+function winGame(){
+    update(locations[5]);
+}
+
+function restart(){
+    xp = 0;
+    health = 100;
+    gold = 50;
+    currentWeapon = 0;
+    inventory = ['stick'];
+    healthText.innerText = health;
+    goldText.innerText = gold;
+    xpText.innerText = xp;
+    goTown();
+}
 
 
