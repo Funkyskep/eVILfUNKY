@@ -33,10 +33,10 @@ const princess = {type: 'princess', img: 'img/princess_karskep.png', alt: 'The l
 
 //MONSTERS
 const skeps = [
-    {type: 'burntskep', health: 10, attack: 5, level: 1, img: 'img/burnt_karskep.png', alt: 'A burning Karskep'},
-    {type: 'censorskep', health: 20, attack: 10, level: 3, img: 'img/censor_karskep.png', alt: 'A censored Karskep'},
-    {type: 'crispskep', health: 30, attack: 8, level: 5, img: 'img/crisp_karskep.png', alt: 'A crispy Karskep'},
-    {type: 'corruptedskep', health: 50, attack: 12, level: 8, img: 'img/corrupted_karskep.png', alt: 'A corrupted Karskep'},
+    {type: 'burntskep', health: 10, level: 1, img: 'img/burnt_karskep.png', alt: 'A burning Karskep'},
+    {type: 'censorskep', health: 15, level: 2, img: 'img/censor_karskep.png', alt: 'A censored Karskep'},
+    {type: 'crispskep', health: 20, level: 3, img: 'img/crisp_karskep.png', alt: 'A crispy Karskep'},
+    {type: 'corruptedskep', health: 25, level: 4, img: 'img/corrupted_karskep.png', alt: 'A corrupted Karskep'},
 ];
 
 //LOCATIONS
@@ -105,15 +105,18 @@ function update(location) {
 }
 
 function goTown() {
+    skepImg.style.display = "none"; 
     update(locations[0]);
 }
 
 function goStore() {
+    skepImg.style.display = "none";
     update(locations[1]);
 }
 
 function goBoss() {
     fighting = boss;
+    showSkep(boss);
     skepHealth = boss.health;
     skepImg.src = boss.img;
     skepImg.alt = boss.alt;
@@ -162,12 +165,6 @@ function sellWeapon() {
     }
 }
 
-// //SKEP GENERATOR
-// function genSkep(){
-//     const randomSkep= Skeps[Math.floor(Math.random() * Skeps.length)];
-//     return randomSkep;
-// }
-
 /*I NEED TO INTRODUCE SKEP GENERATOR INTO THE FIGHTING THING, SO MAYBE MAKING A GLOBAL THING SO ITS CHEKING IF THERE IS A CURRENT ONE AND ONCE IT DIES GET RID OF IT.*/
 
 //FIGHTING FUNCTIONS
@@ -181,26 +178,26 @@ function showSkep(currentSkep){
 }
 
 
-function goFight() {
+function goFight(currentSkep) {
     fighting = skeps[Math.floor(Math.random() * skeps.length)];
     showSkep(fighting);
-    skepHealth = fighting.health;
-    skepImg.src = fighting.img;
-    skepImg.alt = fighting.alt;
+    skepHealth = fighting[currentSkep.health];
+    skepHealthText.innerText = skepHealth;
     update(locations[2]);
     text.innerText = `You are fighting a ${fighting.type}.`;
     skepName.innerText = fighting.type;
-    skepHealthText.innerText = skepHealth;
+    console.log(skepHealth);
 }
 
-function attack(currentSkep) {
-    Text.innerText += `The ${currentSkep} attacked you for ${getSkepAttackValue(fighting)} damage!`;
-    Text.innerText += `You attack it with your ${weapons[currentWeapon].name} for ${weapons[currentWeapon].attack} damage!`;
-    health -= getSkepAttackValue(currentSkep.level);
-    if(isSkephit()){
+function attack() {
+    text.innerText = ` The ${fighting.type} attacked you for ${getSkepAttackValue(fighting)} damage!`;
+    health -= getSkepAttackValue(fighting);
+    if(isSkepHit()){
         skepHealth -= weapons[currentWeapon].power + Math.floor(Math.random() * xp) + 1;
+        text.innerText = ` You attack it with your ${weapons[currentWeapon].name} for ${weapons[currentWeapon].attack} damage!`;
+        console.log(skepHealth);
     }else{
-        Text.innerText += `Big Misser!!!`;
+        text.innerText = ` Big Misser!!!`;
     }
     healthText.innerText = health;
     skepHealthText.innerText = skepHealth;
@@ -230,17 +227,35 @@ function isSkepHit(){
 }
 
 function dodge(){
-    text.innerText = `You dodged the attack from the ${currentSkep[fighting].name}!`;
+    const success = Math.random() > 0.5;
+    if(!success){
+        health -= getSkepAttackValue(fighting);
+    }else if(success){
+    text.innerText = `You dodged the attack from the ${fighting.type}!`;
+    healthText.innerText = health;
+    if(health <= 0){
+        lose();  
+    }
+    }
 }
+
 function defeatSkep(){
-    gold += Math.floor(currentSkep[fighting].level / 2);
+    const earnGold= gold += Math.floor(fighting.level / 2);
+    const earnXp = xp += fighting.level;
+    goldText.innerText = gold;
+    xpText.innerText = xp;
+    skepImg.style.display = "none";
+    text.innerText = `You defeated the ${fighting.type}! You gained ${earnGold} gold and ${earnXp} xp.`;
+    update(locations[3]);
 }
 
 function lose(){
+    skepImg.style.display = "none";
     update(locations[6]);
 }
 
 function winGame(){
+    showSkep(princess);
     update(locations[5]);
 }
 
