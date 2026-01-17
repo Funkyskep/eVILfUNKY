@@ -171,17 +171,17 @@ function sellWeapon() {
 
 function showSkep(currentSkep){
     document.getElementById("skepimg").style.display = "block";
-    document.getElementById("text").innerText = `A wild ${currentSkep} has appeared!`;
+    document.getElementById("text").innerText = `A wild ${currentSkep.type} has appeared!`;
     document.getElementById("skepimg").src = currentSkep.img;
     document.getElementById("skepHealth").textContent = currentSkep.health;
     document.getElementById("skepimg").alt = currentSkep.alt;
 }
 
 
-function goFight(currentSkep) {
+function goFight() {
     fighting = skeps[Math.floor(Math.random() * skeps.length)];
     showSkep(fighting);
-    skepHealth = fighting[currentSkep.health];
+    skepHealth = fighting.health;
     skepHealthText.innerText = skepHealth;
     update(locations[2]);
     text.innerText = `You are fighting a ${fighting.type}.`;
@@ -193,7 +193,8 @@ function attack() {
     text.innerText = ` The ${fighting.type} attacked you for ${getSkepAttackValue(fighting)} damage!`;
     health -= getSkepAttackValue(fighting);
     if(isSkepHit()){
-        skepHealth -= weapons[currentWeapon].power + Math.floor(Math.random() * xp) + 1;
+        const damage = weapons[currentWeapon].attack + Math.floor(Math.random() * xp) + 1;
+        skepHealth -= damage;
         text.innerText = ` You attack it with your ${weapons[currentWeapon].name} for ${weapons[currentWeapon].attack} damage!`;
         console.log(skepHealth);
     }else{
@@ -204,10 +205,11 @@ function attack() {
     if(health <= 0){
         lose();
     }else if(skepHealth <= 0){
-        if(fighting === boss){
+        if(fighting === "karskep"){
             win();
         } else {
-            defeatSkep();
+            console.log(fighting.type);
+            defeatSkep({...fighting});
         }
     }
     if(Math.random()<= .1 && inventory.length !== 1){
@@ -239,13 +241,15 @@ function dodge(){
     }
 }
 
-function defeatSkep(){
-    const earnGold= gold += Math.floor(fighting.level / 2);
-    const earnXp = xp += fighting.level;
+function defeatSkep(fighting){
+    const {type, level} = fighting;
+    const earnGold= gold += Math.floor(level * 8);
+    const earnXp = xp += level * 5;
     goldText.innerText = gold;
     xpText.innerText = xp;
+    console.log(fighting);
+    text.innerText = `You defeated the ${type}! You gained ${earnGold} gold and ${earnXp} xp.`;
     skepImg.style.display = "none";
-    text.innerText = `You defeated the ${fighting.type}! You gained ${earnGold} gold and ${earnXp} xp.`;
     update(locations[3]);
 }
 
