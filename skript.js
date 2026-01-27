@@ -63,7 +63,7 @@ const locations = [
         name: 'kill skep',
         "button text": ['Go to town', 'Go to town', 'Go to town'],
         "button function": [goTown, goTown, goTown],
-        text: `You have defeated the ${currentSkep}!`
+        text: ``
     },
     {
         name: 'go boss',
@@ -205,7 +205,7 @@ function attack() {
     if(health <= 0){
         lose();
     }else if(skepHealth <= 0){
-        if(fighting === "karskep"){
+        if(fighting === 'karskep'){
             win();
         } else {
             console.log(fighting.type);
@@ -250,7 +250,10 @@ function defeatSkep(fighting){
     console.log(fighting);
     text.innerText = `You defeated the ${type}! You gained ${earnGold} gold and ${earnXp} xp.`;
     skepImg.style.display = "none";
+    console.log("TEXT RIGHT NOW:", text.innerText);
+//hey so dont do this because it messes up the text after defeating a skep
     update(locations[3]);
+
 }
 
 function lose(){
