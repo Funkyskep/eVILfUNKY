@@ -8,6 +8,11 @@ let skepHealth;
 let inventory = ['stick'];
 let currentSkep;
 
+//SOUNDS
+const deathSound = new Audio('sfx/death.mp3');
+const gameoverSound = new Audio('sfx/gameover.mp3');
+const victorySound = new Audio('sfx/win.mp3');
+
 //QUERIES
 const butt1 = document.querySelector("#butt1");
 const butt2 = document.querySelector("#butt2");
@@ -241,6 +246,7 @@ function defeatSkep(fighting){
     const {type, level} = fighting;
     const earnGold= gold += Math.floor(level * 8);
     const earnXp = xp += level * 5;
+    deathSound.play();
     goldText.innerText = gold;
     xpText.innerText = xp;
     // console.log(fighting);
@@ -254,15 +260,31 @@ function defeatSkep(fighting){
 
 function lose(){
     skepImg.style.display = "none";
+    gameoverSound.play();
     update(locations[6]);
 }
 
+
 function winGame(){
+    const loopEnds = 27.1;
+
+    victorySound.play();
+    victorySound.addEventListener('timeupdate', function() {
+        if (victorySound.currentTime >= loopEnds) {
+            victorySound.currentTime = 0;
+            victorySound.play();
+        }
+    });
+
+
+
     showSkep(princess);
     update(locations[5]);
 }
 
 function restart(){
+    victorySound.pause();
+    victorySound.currentTime = 0;
     xp = 0;
     health = 100;
     gold = 50;
