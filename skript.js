@@ -85,9 +85,6 @@ const locations = [
     }
 ]
 
-//MAKE BOSS LOCATION BUTESSAINTIALLY DIFFERENT FROM MONSTER LOCATION
-//ALSO MAKE THE RANDOM MONSTER SELECTOR A FUNCTION SO IT CAN BE CALLED AGAIN
-
 //INITIALIZE GAME
 butt1.onclick = goFight
 butt2.onclick = goStore;
@@ -165,8 +162,6 @@ function sellWeapon() {
     }
 }
 
-/*I NEED TO INTRODUCE SKEP GENERATOR INTO THE FIGHTING THING, SO MAYBE MAKING A GLOBAL THING SO ITS CHEKING IF THERE IS A CURRENT ONE AND ONCE IT DIES GET RID OF IT.*/
-
 //FIGHTING FUNCTIONS
 
 function showSkep(currentSkep){
@@ -195,6 +190,7 @@ function attack() {
     if(isSkepHit()){
         const damage = weapons[currentWeapon].attack + Math.floor(Math.random() * xp) + 1;
         skepHealth -= damage;
+        console.log("player attack damage:", damage);
         text.innerText = ` You attack it with your ${weapons[currentWeapon].name} for ${weapons[currentWeapon].attack} damage!`;
         console.log("skep health", skepHealth);
     }else{
@@ -247,12 +243,12 @@ function defeatSkep(fighting){
     const earnXp = xp += level * 5;
     goldText.innerText = gold;
     xpText.innerText = xp;
-    console.log(fighting);
+    // console.log(fighting);
     //hey so dont do this because it messes up the text after defeating a skep
         update(locations[3]);
     text.innerText = `You defeated the ${type}! You gained ${earnGold} gold and ${earnXp} xp.`;
     skepImg.style.display = "none";
-    console.log("TEXT RIGHT NOW:", text.innerText);
+    // console.log("TEXT RIGHT NOW:", text.innerText);
 
 }
 
