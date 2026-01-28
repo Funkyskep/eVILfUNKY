@@ -28,7 +28,7 @@ const weapons = [
 ];
 
 //MISC SKEPS
-const boss = {type: 'karskep', health: 300, attack: 20,level: 20, img: 'img/eVIL_kARSKEP.png', alt: 'The one and only.'};
+const boss = {type: 'karskep', health: 300, level: 5, img: 'img/eVIL_kARSKEP.png', alt: 'The one and only.'};
 const princess = {type: 'princess', img: 'img/princess_karskep.png', alt: 'The lovely princess.'};
 
 //MONSTERS
@@ -186,7 +186,7 @@ function goFight() {
     update(locations[2]);
     text.innerText = `You are fighting a ${fighting.type}.`;
     skepName.innerText = fighting.type;
-    console.log(skepHealth);
+    console.log("skep health", skepHealth);
 }
 
 function attack() {
@@ -196,7 +196,7 @@ function attack() {
         const damage = weapons[currentWeapon].attack + Math.floor(Math.random() * xp) + 1;
         skepHealth -= damage;
         text.innerText = ` You attack it with your ${weapons[currentWeapon].name} for ${weapons[currentWeapon].attack} damage!`;
-        console.log(skepHealth);
+        console.log("skep health", skepHealth);
     }else{
         text.innerText = ` Big Misser!!!`;
     }
@@ -220,7 +220,7 @@ function attack() {
 
 function getSkepAttackValue(currentSkep) {
     const hit = (currentSkep.level * 5) - (Math.floor(Math.random() * xp));
-    console.log(hit);
+    console.log("skep attack damage:", hit);
     return hit > 0 ? hit : 0;
 }
 
@@ -233,11 +233,11 @@ function dodge(){
     if(!success){
         health -= getSkepAttackValue(fighting);
     }else if(success){
-    text.innerText = `You dodged the attack from the ${fighting.type}!`;
-    healthText.innerText = health;
-    if(health <= 0){
-        lose();  
-    }
+        text.innerText = `You dodged the attack from the ${fighting.type}!`;
+        healthText.innerText = health;
+        if(health <= 0){
+            lose();  
+        }
     }
 }
 
