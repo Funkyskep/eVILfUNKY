@@ -201,8 +201,8 @@ function attack() {
     if(health <= 0){
         lose();
     }else if(skepHealth <= 0){
-        if(fighting === 'karskep'){
-            win();
+        if(fighting === boss){
+            winGame();
         } else {
             console.log(fighting.type);
             defeatSkep({...fighting});
