@@ -250,7 +250,6 @@ function defeatSkep(fighting){
     goldText.innerText = gold;
     xpText.innerText = xp;
     // console.log(fighting);
-    //hey so dont do this because it messes up the text after defeating a skep
         update(locations[3]);
     text.innerText = `You defeated the ${type}! You gained ${earnGold} gold and ${earnXp} xp.`;
     skepImg.style.display = "none";
