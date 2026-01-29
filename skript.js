@@ -38,10 +38,10 @@ const princess = {type: 'princess', img: 'img/princess_karskep.png', alt: 'The l
 
 //MONSTERS
 const skeps = [
-    {type: 'burntskep', health: 10, level: 1, img: 'img/burnt_karskep.png', alt: 'A burning Karskep'},
-    {type: 'censorskep', health: 15, level: 2, img: 'img/censor_karskep.png', alt: 'A censored Karskep'},
-    {type: 'crispskep', health: 20, level: 3, img: 'img/crisp_karskep.png', alt: 'A crispy Karskep'},
-    {type: 'corruptedskep', health: 25, level: 4, img: 'img/corrupted_karskep.png', alt: 'A corrupted Karskep'},
+    {type: 'burntskep', health: 10, level: 1, img: 'img/burnt_karskep.PNG', alt: 'A burning Karskep'},
+    {type: 'censorskep', health: 15, level: 2, img: 'img/censor_karskep.PNG', alt: 'A censored Karskep'},
+    {type: 'crispskep', health: 20, level: 3, img: 'img/crisp_karskep.PNG', alt: 'A crispy Karskep'},
+    {type: 'corruptedskep', health: 25, level: 4, img: 'img/corrupted_karskep.PNG', alt: 'A corrupted Karskep'},
 ];
 
 //LOCATIONS
