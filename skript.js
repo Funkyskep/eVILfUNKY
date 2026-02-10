@@ -33,15 +33,15 @@ const weapons = [
 ];
 
 //MISC SKEPS
-const boss = {type: 'karskep', health: 300, level: 5, img: 'img/eVIL_kARSKEP.png', alt: 'The one and only.'};
+const boss = {type: 'karskep', health: 500, level: 10, img: 'img/eVIL_kARSKEP.png', alt: 'The one and only.'};
 const princess = {type: 'princess', img: 'img/princess_karskep.png', alt: 'The lovely princess.'};
 
 //MONSTERS
 const skeps = [
-    {type: 'burntskep', health: 10, level: 1, img: 'img/burnt_karskep.png', alt: 'A burning Karskep'},
-    {type: 'censorskep', health: 15, level: 2, img: 'img/censor_karskep.png', alt: 'A censored Karskep'},
-    {type: 'crispskep', health: 20, level: 3, img: 'img/crisp_karskep.png', alt: 'A crispy Karskep'},
-    {type: 'corruptedskep', health: 25, level: 4, img: 'img/corrupted_karskep.png', alt: 'A corrupted Karskep'},
+    {type: 'burntskep', health: 30, level: 4, img: 'img/burnt_karskep.png', alt: 'A burning Karskep'},
+    {type: 'censorskep', health: 50, level: 5, img: 'img/censor_karskep.png', alt: 'A censored Karskep'},
+    {type: 'crispskep', health: 100, level: 7, img: 'img/crisp_karskep.png', alt: 'A crispy Karskep'},
+    {type: 'corruptedskep', health: 100, level: 8, img: 'img/corrupted_karskep.png', alt: 'A corrupted Karskep'},
 ];
 
 //LOCATIONS
@@ -208,7 +208,7 @@ function attack() {
         text.innerText = `Your ${inventory.pop()} snapped in half...`;
         currentWeapon--;
     }
-    
+
     if(health <= 0){
         lose();
     }else if(skepHealth <= 0){
