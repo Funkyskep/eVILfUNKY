@@ -203,6 +203,12 @@ function attack() {
     }
     healthText.innerText = health;
     skepHealthText.innerText = skepHealth;
+
+    if(Math.random()<= .1 && inventory.length !== 1){
+        text.innerText = `Your ${inventory.pop()} snapped in half...`;
+        currentWeapon--;
+    }
+    
     if(health <= 0){
         lose();
     }else if(skepHealth <= 0){
@@ -212,10 +218,6 @@ function attack() {
             console.log(fighting.type);
             defeatSkep({...fighting});
         }
-    }
-    if(Math.random()<= .1 && inventory.length !== 1){
-        text.innerText = `Your ${inventory.pop()} snapped in half...`;
-        currentWeapon--;
     }
 }
 
