@@ -38,9 +38,9 @@ const princess = {type: 'princess', img: 'img/princess_karskep.png', alt: 'The l
 
 //MONSTERS
 const skeps = [
-    {type: 'burntskep', health: 30, level: 4, img: 'img/burnt_karskep.png', alt: 'A burning Karskep'},
-    {type: 'censorskep', health: 50, level: 5, img: 'img/censor_karskep.png', alt: 'A censored Karskep'},
-    {type: 'crispskep', health: 100, level: 7, img: 'img/crisp_karskep.png', alt: 'A crispy Karskep'},
+    {type: 'burntskep', health: 30, level: 4, img: 'img/burnt_karskep.png', alt: 'A burning Karskep' words: {hot, burn, torched, toasty}},
+    {type: 'censorskep', health: 50, level: 5, img: 'img/censor_karskep.png', alt: 'A censored Karskep',},
+    {type: 'crispskep', health: 100, level: 7, img: 'img/crisp_karskep.png', alt: 'A crispy Karskep', words:{crunchy, crispy,}},
     {type: 'corruptedskep', health: 100, level: 8, img: 'img/corrupted_karskep.png', alt: 'A corrupted Karskep'},
 ];
 
