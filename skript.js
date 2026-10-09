@@ -33,15 +33,15 @@ const weapons = [
 ];
 
 //MISC SKEPS
-const boss = {type: 'karskep', health: 500, level: 10, img: 'img/eVIL_kARSKEP.png', alt: 'The one and only.'};
+const boss = {type: 'karskep', health: 500, level: 10, img: 'img/eVIL_kARSKEP.png', alt: 'The one and only.', words: ['boss']};
 const princess = {type: 'princess', img: 'img/princess_karskep.png', alt: 'The lovely princess.'};
 
 //MONSTERS
 const skeps = [
-    {type: 'burntskep', health: 30, level: 4, img: 'img/burnt_karskep.png', alt: 'A burning Karskep' words: {hot, burn, torched, toasty}},
-    {type: 'censorskep', health: 50, level: 5, img: 'img/censor_karskep.png', alt: 'A censored Karskep',},
-    {type: 'crispskep', health: 100, level: 7, img: 'img/crisp_karskep.png', alt: 'A crispy Karskep', words:{crunchy, crispy,}},
-    {type: 'corruptedskep', health: 100, level: 8, img: 'img/corrupted_karskep.png', alt: 'A corrupted Karskep'},
+    {type: 'burntskep', health: 30, level: 4, img: 'img/burnt_karskep.png', alt: 'A burning Karskep', words: ['burn']},
+    {type: 'censorskep', health: 50, level: 5, img: 'img/censor_karskep.png', alt: 'A censored Karskep', words: ['censor']},
+    {type: 'crispskep', health: 100, level: 7, img: 'img/crisp_karskep.png', alt: 'A crispy Karskep', words:['crisp']},
+    {type: 'corruptedskep', health: 100, level: 8, img: 'img/corrupted_karskep.png', alt: 'A corrupted Karskep', words: ['corrupt']},
 ];
 
 //LOCATIONS
@@ -63,6 +63,11 @@ const locations = [
         "button text": ['Attack', 'Dodge', 'Run away'],
         "button function": [attack, dodge, goTown],
         text: `You are fighting a ${currentSkep}.`
+    },
+    //this is just an idea, but i might need this ned scene to make ighting interactablt with wordplay, which removes buttons and leaves only the submission box and adds the question to the text box according to which skep is asking. each skep has its own questions which will be stored. after answering it will reward or punish player and then reset back to ighting stage or player to make anoither choice. it should then check to see if the skep/player is dead  and end the fight
+    {
+        name: 'wordstrife',
+        text: ''
     },
     {
         name: 'kill skep',
@@ -231,11 +236,18 @@ function isSkepHit(){
     return Math.random() > 0.2 || health < 20;
 }
 
+//implement adding a little health when dodging, with a random chance o failing
 function dodge(){
     const success = Math.random() > 0.5;
     if(!success){
         health -= getSkepAttackValue(fighting);
+        healthText.innerText = health;
+        text.innerText = `You failed to dodge the attack from the ${fighting.type}!`;
+        if(health <= 0){
+            lose();  
+        }
     }else if(success){
+        health += (Math.floor(Math.random() * 10) + 1);
         text.innerText = `You dodged the attack from the ${fighting.type}!`;
         healthText.innerText = health;
         if(health <= 0){

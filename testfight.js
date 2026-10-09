@@ -52,4 +52,9 @@ boss skep
 
 // A timer of 20 seconds for these guys, 
 
-const 
+// a submission box has to be made that appears only in battles when the ight option is  selected, the didge utton can be a gambling thing where if it is succesful then it heals a little bit, how muchis depending on a random chance that cannot surpass a certain amount. , along with sometimes failing to . also putting a cap on health and making a falsai for when people try to add more health saying that they are at full heath. 
+
+//theres also placeholder code or skep stats so i think it would help to implement that aswell
+
+const form = document.getElementById('submit-battle');
+
